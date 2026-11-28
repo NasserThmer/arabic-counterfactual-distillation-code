@@ -113,6 +113,20 @@ can be checked against the archived predictions with access to that
 archive. End-to-end GPU training and interval regeneration from a
 clean public clone have yet to be verified.
 
+### Study 1 development sensitivity analysis
+
+The [development contrast table](05_analysis/contrast_intervals_development.csv)
+contains the exploratory MSA development results. For the seed-43 analysis,
+use the row with `contrast=D-C`, `metric=macro_f1`, `split=dev`, and
+`budget=384` (385 retained training pairs). The `per_seed` field lists the
+paired differences in seed order 42–46. The mean was +1.51 Macro-F1 points
+across all five seeds and approximately +0.33 points after omitting seed 43
+from both arms in a post hoc sensitivity analysis.
+
+The archived prediction verifier recomputes eight manuscript point
+estimates from archived predictions. The development sensitivity analysis
+is documented in the linked table and falls outside the verifier's scope.
+
 ## License
 
 The original project code and associated software documentation are
