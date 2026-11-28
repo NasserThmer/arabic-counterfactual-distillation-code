@@ -63,12 +63,60 @@ The individual comparator uses $(p',n')_{\rm ind}=(\max(p,m),\min(n,-m))$. Both 
 
 With teacher scores $p=0.5$ and $n=-2.0$ and a margin of $m=1$, individual correction gives $(1.0,-2.0)$. The smallest feasible shared shift is $+0.5$, giving $(1.0,-1.5)$. Both outputs meet the margin. The shared shift preserves the original score gap of $2.5$.
 
-## Running the code
+## Run the experiments
 
-Clone the repository with the folder name `arabic-counterfactual-distillation-code` and install the dependencies in [03_code/requirements.txt](03_code/requirements.txt). Obtain the MA'AKS and DialectSentEval inputs from the [MA'AKS source notes](02_data/raw/maaks/SOURCE.md) and [DialectSentEval source notes](02_data/raw/dialect/SOURCE.md).
+Clone the code repository:
 
-The [Colab notebooks](03_code/notebooks/) document preparation (01), development, protocol freeze and factorial training (02–04), analysis (05), and the exploratory correction follow-up (06–10). The setup cell identifies the working copy using the follow-up protocol marker at `09_pairwise_correction/protocol/study2.json`. The follow-up protocol marker is included. Historical freeze and decision files, split identifiers, cached teacher scores and archived predictions are kept in the restricted research archive. The notebooks requiring those inputs will stop if the inputs are missing. This release documents and supplies the experiment code. Reproducing the published contrasts from saved predictions requires the restricted artifacts.
+~~~sh
+git clone https://github.com/NasserThmer/arabic-counterfactual-distillation-code.git
+cd arabic-counterfactual-distillation-code
+python -m pip install -r 03_code/requirements.txt
+~~~
+
+For Colab, place the repository in Google Drive under the folder name
+`arabic-counterfactual-distillation-code`, open the notebooks from that
+copy, and select a GPU runtime for model training.
+
+Obtain the two source spreadsheets under their original terms and place
+them at the following paths. Check their SHA-256 digests against the
+[raw-file manifest](02_data/manifests/raw_files.csv) before preparation.
+
+| Input | Location |
+|---|---|
+| [MA'AKS](02_data/raw/maaks/SOURCE.md) | `02_data/raw/maaks/SentimentSwapFinal.xlsx` |
+| [DialectSentEval Subtask 2 development data](02_data/raw/dialect/SOURCE.md) | `02_data/raw/dialect/SentimentSwapSharedTaskVal.xlsx` |
+
+### Notebook order and outputs
+
+| Step | Notebook | Input and output |
+|---|---|---|
+| 1. Prepare data | [01](03_code/notebooks/01_prepare_data.ipynb) | Reads the source spreadsheets and generates `02_data/processed/pairs.csv` and budget files. |
+| 2. Run development experiments | [02](03_code/notebooks/02_development.ipynb) | Uses the prepared pairs to train the development arms and select the ranking weight and projection variant. |
+| 3. Freeze the run configuration | [03](03_code/notebooks/03_freeze_protocol.ipynb) | Writes the factorial protocol from the development decisions. Keep the regenerated freeze with the new run. |
+| 4. Run final factorial experiments | [04](03_code/notebooks/04_final_runs.ipynb) | Uses the frozen configuration and writes per-run predictions and environment records under `04_outputs/final/`. |
+| 5. Analyse factorial results | [05](03_code/notebooks/05_analysis.ipynb) | Reads the prepared data and run outputs, and produces summary tables and bootstrap contrasts. |
+| 6. Run correction follow-up | [06–10](03_code/notebooks/) | Checks the inputs, analyses teacher scores, verifies the objective, selects the margin on MSA development data and runs the exploratory dialect comparison. |
+
+Start with notebook 01 on a fresh copy. If using notebook 00 for a
+setup check, run it after data preparation because it expects the
+processed pairs. Use a working copy for reruns because analysis and
+training may write to local output folders.
+
+### Reproducibility scope
+
+This public release includes the experiment code, notebooks, settings,
+and data-source documentation. Historical split identifiers, archived
+predictions, teacher caches, and follow-up decision records are held in
+the restricted archive. Some follow-up notebooks check historical input
+fingerprints and require those records. The original point estimates
+can be checked against the archived predictions with access to that
+archive. End-to-end GPU training and interval regeneration from a
+clean public clone have yet to be verified.
 
 ## License
 
-The original software and its documentation are under the [MIT License](LICENSE). Third-party data and models retain their original terms.
+The original project code and associated software documentation are
+released under the [MIT License](LICENSE). The grant applies to
+materials owned by the copyright holder. Third-party datasets and
+models, derived labels and predictions, and the manuscript are outside
+this grant and remain subject to their applicable terms.
