@@ -1,0 +1,6 @@
+arm: D_shuffle
+description: KD + pair loss with shuffled partners (control)
+use_teacher: true
+use_pair: true
+shuffle_pairs: true
+direction: plain

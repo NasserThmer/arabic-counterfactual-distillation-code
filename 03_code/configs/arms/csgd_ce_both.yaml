@@ -1,0 +1,6 @@
+arm: CSGD_ce_both
+description: CSGD control; the second constraint is CE on both sides instead of the pair loss
+use_teacher: true
+use_pair: true
+shuffle_pairs: false
+direction: csgd_ce_both

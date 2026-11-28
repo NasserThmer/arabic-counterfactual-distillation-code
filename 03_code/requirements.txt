@@ -1,0 +1,10 @@
+# Versions actually used are written to env.json in every run folder.
+torch
+transformers==4.57.6   # same release as the development notebook
+scikit-learn
+numpy
+pandas
+pyyaml
+matplotlib
+openpyxl
+pytest

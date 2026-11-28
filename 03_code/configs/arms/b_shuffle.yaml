@@ -1,0 +1,6 @@
+arm: B_shuffle
+description: SFT + pair loss with shuffled same-polarity partners from other clusters (control)
+use_teacher: false
+use_pair: true
+shuffle_pairs: true
+direction: plain

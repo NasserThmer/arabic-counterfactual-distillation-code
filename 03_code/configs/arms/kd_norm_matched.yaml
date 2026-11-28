@@ -1,0 +1,6 @@
+arm: KD_norm_matched
+description: CSGD control; KD gradient keeps its direction but takes the projected norm
+use_teacher: true
+use_pair: true
+shuffle_pairs: false
+direction: kd_norm_matched

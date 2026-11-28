@@ -1,0 +1,7 @@
+file,bytes,sha256,source,terms
+02_data/raw/dialect/SOURCE.md,2374,a5002c62f21b8fbaaa9e28c646839ec289f8230e4728a2ef6c2a70ff31180b13,,
+02_data/raw/dialect/SentimentSwapSharedTaskVal.xlsx,102119,ae2ce20e071053f494c75fdf740e6ee12830d8813d09a5b0cdcf75e6cd637ff6,"DialectSentEval 2026 Subtask 2 dev set (Codabench); copy from github.com/ahmadalmoustafa/LahjaSensei-DialectSentEval-2026, downloaded 2026-11-25",research use only (shared-task terms)
+02_data/raw/maaks/README.md,1251,145c3f7be45573658427d3f6e42b506e47e7570a7b59ca0db1248759cc6a3e02,,
+02_data/raw/maaks/SOURCE.md,1065,e3c103250b734f83281ea9110accb07641a21eb75126e1c4c1af2d26461ab320,,
+02_data/raw/maaks/SentimentSwapFinal.xlsx,422130,8cd89ec053e1c50c5089a27be86e9d699bb4de47e44fe7fad579adc793a7be5e,"github.com/sabudalfa/ArabicTextSentimentSwap (main), downloaded 2026-11-25",no licence stated; cite Mughaus et al. 2026
+02_data/raw/maaks/evaluate_LLM_on_sentiment_transferZero_FewShots.py,8442,b190f7a3c0ae98df3efe4be7efc7362815e2374512fe6e1ea8445b82b71002c1,,

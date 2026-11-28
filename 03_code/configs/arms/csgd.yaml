@@ -1,0 +1,6 @@
+arm: CSGD
+description: D with the KD gradient projected per block onto {source-CE, pair-ranking} non-conflict (conditional, plan 4.3)
+use_teacher: true
+use_pair: true
+shuffle_pairs: false
+direction: csgd

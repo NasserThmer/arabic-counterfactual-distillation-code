@@ -1,0 +1,36 @@
+# Shared settings from the final plan (25 Nov 2026), sections 4-5.
+model:
+  name: UBC-NLP/MARBERTv2
+  revision: fe88db9db8ccdb0c4e1627495f405c44a5f89066
+  student_layers: [0, 2, 4, 6, 8, 11]
+  freeze_embeddings: true          # student
+  freeze_embeddings_teacher: true   # as in the development notebook (freeze_embeddings=True for teacher and student)
+  max_length: 96
+optim:
+  optimizer: adamw
+  weight_decay: 0.01
+  lr_teacher: 2.0e-5
+  lr_student: 3.0e-5
+  grad_clip: 1.0
+  epochs: 2
+  batch_pairs: 8
+  scheduler: none   # constant LR, as in the development notebook that gave the dev evidence; 'linear' = warm-up + decay
+  warmup_ratio: 0.1 # used only with scheduler: linear
+  checkpoint: last
+  max_steps: null   # smoke stage sets 2
+loss:
+  margin_m: 1.0
+  temperature_T: 2.0
+  beta_kd: 0.75
+  lambda_grid: [0.0, 0.05, 0.10, 0.25]
+budgets: [384, 899, 3596]
+data_seed: 42
+seeds:
+  development: [42, 43, 44, 45, 46]
+  final: [101, 102, 103, 104, 105]
+runtime:            # not part of the method: never compared with the frozen protocol
+  checkpoint_minutes: 5   # save a resumable checkpoint at most this often (runs shorter than this never save one)
+tests:
+  RUN_MSA_TEST: false
+  RUN_EXTERNAL: false
+  singles: []   # e.g. [mds3] -> 02_data/processed/singles_mds3.csv, final stage only

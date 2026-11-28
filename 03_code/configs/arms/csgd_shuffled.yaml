@@ -1,0 +1,6 @@
+arm: CSGD_shuffled
+description: CSGD control; the second constraint uses shuffled partners (the trained pair loss stays true)
+use_teacher: true
+use_pair: true
+shuffle_pairs: false
+direction: csgd_shuffled

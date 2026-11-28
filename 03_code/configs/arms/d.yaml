@@ -1,0 +1,6 @@
+arm: D
+description: KD + pair loss
+use_teacher: true
+use_pair: true
+shuffle_pairs: false
+direction: plain

@@ -1,0 +1,6 @@
+arm: A
+description: SFT (CE on both sides of every pair)
+use_teacher: false
+use_pair: false
+shuffle_pairs: false
+direction: plain

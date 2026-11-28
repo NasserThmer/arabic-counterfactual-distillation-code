@@ -1,0 +1,6 @@
+arm: B
+description: SFT + pair loss
+use_teacher: false
+use_pair: true
+shuffle_pairs: false
+direction: plain

@@ -1,0 +1,6 @@
+arm: C
+description: KD (CE + beta * KD on both sides)
+use_teacher: true
+use_pair: false
+shuffle_pairs: false
+direction: plain

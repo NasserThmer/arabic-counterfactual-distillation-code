@@ -1,0 +1,14 @@
+{
+  "study": "Pairwise teacher score correction",
+  "status": "draft; created before follow-up training",
+  "date": "2026-11-27",
+  "inputs": "Copied 02_data and baseline teacher cache. Use existing labels.",
+  "hypothesis": "A common shift preserving the teacher polarity-score gap improves both-correct over individual margin correction.",
+  "rule": "For true positive and negative texts with teacher scores p,n and margin m>0, use the shift closest to 0 in [m-p,-m-n]. If this interval is empty, use supervised loss only for that pair.",
+  "comparison": "Independent clipping max(p,m), min(n,-m) on the same eligible pairs with the same fallback, seeds and teacher. Include uncorrected KD and arm D.",
+  "primary_metric": "Both-correct on an independent paired evaluation set",
+  "secondary_metric": "Macro-F1",
+  "evaluation": "Prior test sets are exploratory for this follow-up. Select and lock an untouched labeled evaluation set, margins, seeds, and analysis before confirmatory evaluation.",
+  "results": "09_pairwise_correction/results",
+  "checkpoints": "09_pairwise_correction/checkpoints"
+}
